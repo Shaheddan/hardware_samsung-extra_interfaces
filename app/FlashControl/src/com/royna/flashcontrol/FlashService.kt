@@ -23,7 +23,8 @@ class FlashService : Service() {
 
   override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
     if (!observerRegistered) {
-      contentResolver.registerContentObserver(FlashFragment.flashUrl, false, flashObserver)
+      contentResolver.registerContentObserver(
+        Settings.Secure.getUriFor(Settings.Secure.FLASHLIGHT_ENABLED), false, flashObserver)
       observerRegistered = true
     }
     return START_STICKY
